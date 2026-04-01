@@ -6,35 +6,42 @@ import java.util.List;
  * MAIN CLASS - Main
  * ============================================================
  *
- * Use Case 1: Initialize Train and Display Consist Summary
+ * Use Case 2: Add Passenger Bogies to Train
  *
  * Description:
- * This class represents the entry point of the Train Consist
- * Management Application.
+ * This class demonstrates how passenger bogies can be
+ * managed dynamically using ArrayList operations.
  *
  * At this stage, the application:
- * - Creates an empty train consist
- * - Uses a dynamic List to store bogies
- * - Displays initial bogie count
- * - Prints the current state of the train
+ * - Adds new bogies to the train
+ * - Removes existing bogies
+ * - Checks for bogie availability
+ * - Displays the final consist
  *
- * This use case introduces collection initialization and
- * basic program startup flow.
+ * This maps CRUD operations using ArrayList.
  *
  * @author Developer
- * @version 1.0
+ * @version 2.0
  */
 public class Main {
 
     public static void main(String[] args) {
         System.out.println("=====================================");
-        System.out.println("=== Train Consist Management App ===");
+        System.out.println("=== UC2 - Add Passenger Bogies to Train ===");
         System.out.println("=====================================\n");
 
-        List<String> trainConsist = new ArrayList<>();
+        List<String> passengerBogies = new ArrayList<>();
 
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
-        System.out.println("Current consist: " + trainConsist);
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
+
+        System.out.println("Passenger bogies after addition: " + passengerBogies);
+
+        passengerBogies.remove("AC Chair");
+        System.out.println("Passenger bogies after removal: " + passengerBogies);
+
+        System.out.println("Sleeper exists: " + passengerBogies.contains("Sleeper"));
+        System.out.println("Final passenger bogie list: " + passengerBogies);
     }
 }
