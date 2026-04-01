@@ -1,40 +1,44 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * ============================================================
  * MAIN CLASS - Main
  * ============================================================
  *
- * Use Case 1: Initialize Train and Display Consist Summary
+ * Use Case 3: Track Unique Bogie IDs
  *
  * Description:
- * This class represents the entry point of the Train Consist
- * Management Application.
+ * This class ensures that duplicate bogie IDs are not
+ * added into the train formation using HashSet.
  *
  * At this stage, the application:
- * - Creates an empty train consist
- * - Uses a dynamic List to store bogies
- * - Displays initial bogie count
- * - Prints the current state of the train
+ * - Stores bogie IDs
+ * - Prevents duplicates automatically
+ * - Displays unique bogie identifiers
  *
- * This use case introduces collection initialization and
- * basic program startup flow.
+ * This maps uniqueness validation using Set.
  *
  * @author Developer
- * @version 1.0
+ * @version 3.0
  */
 public class Main {
 
     public static void main(String[] args) {
         System.out.println("=====================================");
-        System.out.println("=== Train Consist Management App ===");
+        System.out.println("=== UC3 - Track Unique Bogie IDs ===");
         System.out.println("=====================================\n");
 
-        List<String> trainConsist = new ArrayList<>();
+        Set<String> bogies = new HashSet<>();
 
-        System.out.println("Train initialized successfully.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
-        System.out.println("Current consist: " + trainConsist);
+        bogies.add("BG101");
+        bogies.add("BG102");
+        bogies.add("BG103");
+        bogies.add("BG104");
+        bogies.add("BG101");
+        bogies.add("BG102");
+
+        System.out.println("Unique bogie IDs: " + bogies);
+        System.out.println("Total unique bogie count: " + bogies.size());
     }
 }
